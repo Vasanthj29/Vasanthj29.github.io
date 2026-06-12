@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vasanth J — Data Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0A0F1E;
+      --surface:   #111827;
+      --card:      #1A2035;
+      --border:    #1F2D48;
+      --cyan:      #00D4FF;
+      --cyan-dim:  rgba(0,212,255,0.12);
+      --cyan-glow: rgba(0,212,255,0.35);
+      --amber:     #F59E0B;
+      --white:     #E8EEF4;
+      --muted:     #6B7A99;
+      --mono:      'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 2px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6vw;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.15rem;
+      color: var(--white); text-decoration: none; letter-spacing: -0.02em;
+      background: none; border: none; cursor: pointer; padding: 0;
+    }
+    .nav-logo span { color: var(--cyan); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a, .nav-btn {
+      color: var(--muted); text-decoration: none; font-size: 0.875rem;
+      font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase;
+      transition: color 0.2s; background: none; border: none; cursor: pointer;
+      padding: 0; font-family: 'Inter', sans-serif;
+    }
+    .nav-links a:hover, .nav-btn:hover { color: var(--cyan); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 120px 6vw 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.35;
+    }
+    .hero-glow {
+      position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+    .hero-eyebrow {
+      font-family: var(--mono); font-size: 0.8rem; color: var(--cyan);
+      letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block; width: 32px; height: 1px; background: var(--cyan);
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700; line-height: 1.05;
+      letter-spacing: -0.03em; margin-bottom: 1.2rem;
+    }
+    h1 .highlight { color: var(--cyan); }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted); max-width: 560px;
+      line-height: 1.7; margin-bottom: 2.5rem;
+    }
+
+    /* ── METRIC TICKER ── */
+    .metrics {
+      display: flex; flex-wrap: wrap; gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .metric {
+      background: var(--cyan-dim); border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 10px; padding: 14px 20px;
+    }
+    .metric-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--cyan);
+      line-height: 1; display: block;
+    }
+    .metric-lbl {
+      font-size: 0.72rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 8px; font-weight: 600;
+      font-size: 0.9rem; text-decoration: none; transition: all 0.25s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--cyan); color: #0A0F1E;
+    }
+    .btn-primary:hover { background: #33DDFF; transform: translateY(-2px); box-shadow: 0 8px 24px var(--cyan-glow); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 100px 6vw;
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      font-family: var(--mono); font-size: 0.75rem;
+      color: var(--cyan); letter-spacing: 0.14em; text-transform: uppercase;
+      margin-bottom: 0.6rem; display: flex; align-items: center; gap: 10px;
+    }
+    .section-label::before {
+      content: ''; display: block; width: 24px; height: 1px; background: var(--cyan);
+    }
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700; letter-spacing: -0.025em;
+      margin-bottom: 3rem; line-height: 1.15;
+    }
+    h2 em { font-style: normal; color: var(--cyan); }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+    }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; }
+    .about-text p strong { color: var(--white); }
+    .skills-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .skill-chip {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 14px;
+      font-size: 0.82rem; color: var(--white);
+      font-family: var(--mono);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .skill-chip::before {
+      content: '▸'; color: var(--cyan); font-size: 0.7rem;
+    }
+
+    /* ── EXPERIENCE ── */
+    .timeline { display: flex; flex-direction: column; gap: 2rem; }
+    .timeline-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px 32px;
+      position: relative; overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px; background: var(--border);
+      transition: background 0.25s;
+    }
+    .timeline-item:hover { border-color: var(--cyan-glow); transform: translateX(4px); }
+    .timeline-item:hover::before { background: var(--cyan); }
+    .timeline-item.current::before { background: var(--cyan); }
+    .job-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem;
+    }
+    .job-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem; font-weight: 600; color: var(--white);
+    }
+    .job-period {
+      font-family: var(--mono); font-size: 0.75rem;
+      color: var(--cyan); background: var(--cyan-dim);
+      padding: 3px 10px; border-radius: 20px;
+    }
+    .job-company { color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem; }
+    .job-company span { color: var(--amber); font-weight: 500; }
+    .job-bullets { list-style: none; padding: 0; }
+    .job-bullets li {
+      color: var(--muted); font-size: 0.9rem; padding: 5px 0 5px 18px;
+      position: relative; line-height: 1.6;
+    }
+    .job-bullets li::before {
+      content: '→'; position: absolute; left: 0; color: var(--cyan); font-size: 0.75rem; top: 6px;
+    }
+    .job-bullets li strong { color: var(--white); }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px;
+      display: flex; flex-direction: column;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      text-decoration: none;
+    }
+    .project-card:hover {
+      border-color: var(--cyan); transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,212,255,0.1);
+    }
+    .project-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--cyan-dim); border: 1px solid rgba(0,212,255,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 1.2rem;
+    }
+    .project-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem; font-weight: 600; color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .project-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.65; flex: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.2rem; }
+    .tag {
+      font-family: var(--mono); font-size: 0.7rem; color: var(--cyan);
+      background: var(--cyan-dim); border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 4px; padding: 3px 8px;
+    }
+    .project-footer {
+      display: flex; align-items: center; gap: 6px;
+      margin-top: 1.2rem; color: var(--muted); font-size: 0.8rem;
+    }
+    .project-footer svg { color: var(--cyan); }
+
+    /* ── CERTIFICATIONS ── */
+    .certs-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+    .cert-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 20px 22px;
+      display: flex; align-items: center; gap: 16px;
+      text-decoration: none; transition: all 0.25s;
+    }
+    .cert-card:hover {
+      border-color: var(--cyan); transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,212,255,0.08);
+    }
+    .cert-icon {
+      width: 40px; height: 40px; border-radius: 8px;
+      background: var(--cyan-dim); border: 1px solid rgba(0,212,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .cert-info { min-width: 0; }
+    .cert-name {
+      font-weight: 600; font-size: 0.875rem; color: var(--white);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .cert-meta {
+      font-size: 0.75rem; color: var(--muted); margin-top: 2px;
+      display: flex; gap: 8px; align-items: center;
+    }
+    .cert-date {
+      font-family: var(--mono); font-size: 0.7rem; color: var(--amber);
+    }
+
+    /* ── EDUCATION ── */
+    .edu-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px 32px;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 1rem;
+      max-width: 700px;
+    }
+    .edu-degree {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem; font-weight: 600; color: var(--white);
+    }
+    .edu-school { color: var(--muted); font-size: 0.875rem; margin-top: 4px; }
+    .edu-year {
+      font-family: var(--mono); font-size: 0.8rem; color: var(--cyan);
+      background: var(--cyan-dim); padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--surface);
+    }
+    .contact-inner {
+      max-width: 700px; margin: 0 auto; text-align: center;
+    }
+    .contact-inner h2 { margin-bottom: 1rem; }
+    .contact-inner p { color: var(--muted); margin-bottom: 2.5rem; line-height: 1.8; }
+    .contact-links {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .contact-link {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 22px;
+      text-decoration: none; color: var(--white);
+      font-size: 0.9rem; font-weight: 500;
+      transition: all 0.25s;
+    }
+    .contact-link:hover {
+      border-color: var(--cyan); color: var(--cyan);
+      transform: translateY(-2px);
+    }
+    .contact-link svg { flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 6vw;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 1rem;
+      color: var(--muted); font-size: 0.8rem;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.35s; }
+    .delay-4 { animation-delay: 0.5s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      section { padding: 70px 5vw; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <button class="nav-logo" onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'})">Vasanth J<span>.</span></button>
+  <ul class="nav-links">
+    <li><button class="nav-btn" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">About</button></li>
+    <li><button class="nav-btn" onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})">Experience</button></li>
+    <li><button class="nav-btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Projects</button></li>
+    <li><button class="nav-btn" onclick="document.getElementById('certifications').scrollIntoView({behavior:'smooth'})">Certifications</button></li>
+    <li><button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button></li>
+  </ul>
+  <a href="https://drive.google.com/file/d/1Ipj6dnAKuTd4BmQhAqrrd-RWiBiS0TPg/view?usp=drive_link"
+     target="_blank" class="btn btn-primary" style="padding:9px 18px;font-size:0.8rem;">
+    ↓ Resume
+  </a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow animate-in">Data Analyst · MIS & AR Analytics</div>
+    <h1 class="animate-in delay-1">
+      Turning messy<br/>data into <span class="highlight">clear decisions.</span>
+    </h1>
+    <p class="hero-sub animate-in delay-2">
+      I build Power BI dashboards, Python automation pipelines, and PostgreSQL data models
+      for healthcare finance — currently supporting Apollo Hospitals' Revenue Cycle Management operations.
+    </p>
+    <div class="metrics animate-in delay-3">
+      <div class="metric">
+        <span class="metric-val">2.5+</span>
+        <span class="metric-lbl">Years experience</span>
+      </div>
+      <div class="metric">
+        <span class="metric-val">₹1000 Cr+</span>
+        <span class="metric-lbl">AR data owned</span>
+      </div>
+      <div class="metric">
+        <span class="metric-val">8+</span>
+        <span class="metric-lbl">Power BI dashboards</span>
+      </div>
+      <div class="metric">
+        <span class="metric-val">3+ hrs</span>
+        <span class="metric-lbl">saved daily via automation</span>
+      </div>
+      <div class="metric">
+        <span class="metric-val">28</span>
+        <span class="metric-lbl">operational units covered</span>
+      </div>
+    </div>
+    <div class="hero-ctas animate-in delay-4">
+      <button class="btn btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Projects</button>
+      <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in Touch</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About me</div>
+  <h2>Analyst at heart, <em>builder</em> by habit.</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a Data Analyst with <strong>2.5+ years of experience</strong> spanning MIS reporting,
+        healthcare finance, and full-stack BI development. Based in Chennai, I currently work at
+        <strong>Tandem Consulting Group</strong> supporting Apollo Hospitals — one of India's largest
+        hospital chains — across Revenue Cycle Management analytics.
+      </p>
+      <p>
+        My toolkit runs from <strong>Power BI semantic models and DAX</strong> to Python ETL pipelines
+        and PostgreSQL data warehousing. I bridge domain knowledge (AR, RCM, financial reporting)
+        with technical execution, shipping analysis-ready outputs that non-technical stakeholders
+        can actually act on.
+      </p>
+      <p>
+        Outside work, I explore data science and have a deep interest in astronomy.
+        I'm currently pursuing an <strong>MSc in Data Science &amp; Applications</strong> from IGNOU to
+        deepen my foundations in statistics and ML.
+      </p>
+      <a href="https://drive.google.com/file/d/1Ipj6dnAKuTd4BmQhAqrrd-RWiBiS0TPg/view?usp=drive_link"
+         target="_blank" class="btn btn-outline" style="margin-top:1.5rem;display:inline-flex;">
+        View Full Resume ↗
+      </a>
+    </div>
+    <div>
+      <div style="margin-bottom:1rem;color:var(--muted);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.1em;font-family:var(--mono);">Skills &amp; tools</div>
+      <div class="skills-grid">
+        <div class="skill-chip">Power BI / DAX</div>
+        <div class="skill-chip">Python / Pandas</div>
+        <div class="skill-chip">PostgreSQL / CTEs</div>
+        <div class="skill-chip">Advanced Excel</div>
+        <div class="skill-chip">Power Query</div>
+        <div class="skill-chip">ETL Pipelines</div>
+        <div class="skill-chip">Oracle Fusion</div>
+        <div class="skill-chip">Data Modeling</div>
+        <div class="skill-chip">RCM Analytics</div>
+        <div class="skill-chip">AR Reporting</div>
+        <div class="skill-chip">Star Schema</div>
+        <div class="skill-chip">Row Level Security</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2>Where I've <em>worked</em>.</h2>
+  <div class="timeline">
+
+    <div class="timeline-item current">
+      <div class="job-header">
+        <div class="job-title">Data Analyst — MIS &amp; AR Analytics</div>
+        <span class="job-period">Feb 2024 – Present</span>
+      </div>
+      <div class="job-company">Tandem Consulting Group · Client: <span>Apollo Hospitals, Chennai</span></div>
+      <ul class="job-bullets">
+        <li>Owned <strong>8+ Power BI dashboards</strong> end-to-end — Star Schema models, DAX measures, Row Level Security, and data refresh management across <strong>₹1000 Cr+ in AR data</strong>; conducted stakeholder walkthroughs to drive KPI monitoring and data-driven decision-making.</li>
+        <li>Automated a <strong>40+ minute data consolidation &amp; validation workflow</strong> (run 4× daily) using Python (Pandas) and Power Query — replacing manual VLOOKUP-driven mapping; saving <strong>3+ hrs/day</strong> and reducing manual effort by ~40%.</li>
+        <li>Built ETL workflows and data models in <strong>PostgreSQL</strong> using complex CTEs, Joins, and aggregations; maintained centralized data repositories and documented process flows for MIS operations.</li>
+        <li>Delivered ad-hoc analysis and MIS/financial reporting via structured Excel, pivot tables, and conditional formulas; designed reusable PowerPoint templates for stakeholder presentations.</li>
+        <li>Collaborated with managers to gather requirements, developed and upgraded reports, and conducted KT sessions for non-technical accounting teams.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="job-header">
+        <div class="job-title">Accountant</div>
+        <span class="job-period">Mar 2023 – Feb 2024</span>
+      </div>
+      <div class="job-company">Shreekar Polyester Private Limited · <span>Salem, India</span></div>
+      <ul class="job-bullets">
+        <li>Managed purchase and sales billing, maintained accurate transaction records, and prepared comprehensive MIS reports covering sales, purchases, closing balances, inventory status, and business performance.</li>
+        <li>Submitted regular reports to the head office to support financial oversight and strategic planning.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="job-header">
+        <div class="job-title">Process Associate</div>
+        <span class="job-period">Aug 2022 – Feb 2023</span>
+      </div>
+      <div class="job-company">Mahendra Next Wealth IT India Pvt Ltd · <span>Salem, India</span></div>
+      <ul class="job-bullets">
+        <li>Processed raw LiDAR data with high accuracy in object identification and annotation, collaborating with the team to maintain consistency and quality throughout the workflow.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <h2>Things I've <em>built</em>.</h2>
+  <div class="projects-grid">
+
+    <a href="https://github.com/Vasanthj29/AR-Report-Consolidate-and-Transform-Automation-Pipeline"
+       target="_blank" class="project-card">
+      <div class="project-icon">⚙️</div>
+      <div class="project-title">AR Report Consolidation &amp; Transform Pipeline</div>
+      <div class="project-desc">
+        End-to-end Python automation pipeline that consolidates, transforms, and normalizes
+        Accounts Receivable reports from multiple units. Handles multi-sheet Excel structures,
+        business unit mapping, null validation, and writes timestamped master outputs.
+      </div>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">ETL</span>
+        <span class="tag">RCM</span>
+        <span class="tag">Excel Automation</span>
+      </div>
+      <div class="project-footer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        View on GitHub ↗
+      </div>
+    </a>
+
+    <a href="https://github.com/Vasanthj29/Report-Reconfiguration-and-Consolidation-Pipeline"
+       target="_blank" class="project-card">
+      <div class="project-icon">🔄</div>
+      <div class="project-title">Report Reconfiguration &amp; Consolidation Pipeline</div>
+      <div class="project-desc">
+        Python pipeline for reconfiguring and consolidating multi-format MIS reports from a shared
+        folder. Standardizes column schemas, handles multi-sheet structures, and appends unit-level
+        files into a single clean master dataset.
+      </div>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">Power Query</span>
+        <span class="tag">MIS Reporting</span>
+      </div>
+      <div class="project-footer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        View on GitHub ↗
+      </div>
+    </a>
+
+    <a href="https://github.com/Vasanthj29/Postgres_Project"
+       target="_blank" class="project-card">
+      <div class="project-icon">🐘</div>
+      <div class="project-title">Exploratory Data Analysis — PostgreSQL</div>
+      <div class="project-desc">
+        Structured EDA project using PostgreSQL — complex CTEs, joins, aggregations, and
+        window functions to surface business insights from raw relational data. Demonstrates
+        SQL-first analytical thinking and query optimization.
+      </div>
+      <div class="project-tags">
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">SQL</span>
+        <span class="tag">CTEs</span>
+        <span class="tag">EDA</span>
+        <span class="tag">Data Modeling</span>
+      </div>
+      <div class="project-footer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        View on GitHub ↗
+      </div>
+    </a>
+
+    <!-- Power BI Projects (from resume, noted without separate repo links) -->
+    <div class="project-card" style="cursor:default;">
+      <div class="project-icon">📊</div>
+      <div class="project-title">Central AR Dashboard — Power BI</div>
+      <div class="project-desc">
+        Comprehensive AR command center consolidating all major AR activities — MoM/QoQ/YoY trends,
+        Revenue vs Collection analysis, DSO tracking, ageing analysis, and Partial/Fully Paid
+        breakdown. Features automated anomaly flagging for variances beyond ₹4M+.
+      </div>
+      <div class="project-tags">
+        <span class="tag">Power BI</span>
+        <span class="tag">DAX</span>
+        <span class="tag">Star Schema</span>
+        <span class="tag">RCM</span>
+        <span class="tag">RLS</span>
+      </div>
+      <div class="project-footer" style="color:var(--muted);">Apollo Hospitals · Production</div>
+    </div>
+
+    <div class="project-card" style="cursor:default;">
+      <div class="project-icon">🔍</div>
+      <div class="project-title">Partial Paid AR Ageing Dashboard — Power BI</div>
+      <div class="project-desc">
+        Interactive Power BI dashboard analyzing partially paid outstanding invoices — ageing
+        segmentation, Partial Paid-to-Gross AR ratio, and MoM/QoQ trend comparisons with
+        multi-level drill-down across 28 operational units.
+      </div>
+      <div class="project-tags">
+        <span class="tag">Power BI</span>
+        <span class="tag">DAX</span>
+        <span class="tag">Drill-through</span>
+        <span class="tag">28 Units</span>
+      </div>
+      <div class="project-footer" style="color:var(--muted);">Apollo Hospitals · Production</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Certifications</div>
+  <h2>Learning, <em>verified</em>.</h2>
+  <div class="certs-grid">
+
+    <a href="https://drive.google.com/file/d/15KiwVLGpG4Ngwr_KN4wrCMXKX5H_lurY/view?usp=drive_link"
+       target="_blank" class="cert-card">
+      <div class="cert-icon">🏅</div>
+      <div class="cert-info">
+        <div class="cert-name">IBM Data Analyst Professional Certificate</div>
+        <div class="cert-meta"><span>IBM</span><span class="cert-date">Jan 2026</span></div>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1hjfqpbw4Jn0M_xIg5X6luxRP1-BPF_Le/view?usp=drive_link"
+       target="_blank" class="cert-card">
+      <div class="cert-icon">📈</div>
+      <div class="cert-info">
+        <div class="cert-name">Power BI Beginner to Pro</div>
+        <div class="cert-meta"><span>Pragmatic Works</span><span class="cert-date">Jan 2025</span></div>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1wZ2JqqYnza0vM5TcEbYqBDPIL59oWZs6/view?usp=drive_link"
+       target="_blank" class="cert-card">
+      <div class="cert-icon">🗄️</div>
+      <div class="cert-info">
+        <div class="cert-name">Data Modeling in Power BI</div>
+        <div class="cert-meta"><span>Pragmatic Works</span><span class="cert-date">Dec 2024</span></div>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1J6ZBVqYipitR37BWCM0beyHL09i0eU72/view?usp=drive_link"
+       target="_blank" class="cert-card">
+      <div class="cert-icon">🔗</div>
+      <div class="cert-info">
+        <div class="cert-name">Introduction to Power Query in Excel</div>
+        <div class="cert-meta"><span>Simplilearn</span><span class="cert-date">Dec 2024</span></div>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1J06yrPdjOpgsZuXfMwTvNmDRRaPqTyPg/view?usp=drive_link"
+       target="_blank" class="cert-card">
+      <div class="cert-icon">📡</div>
+      <div class="cert-info">
+        <div class="cert-name">Data Analytics Essentials</div>
+        <div class="cert-meta"><span>Cisco Networking Academy</span><span class="cert-date">May 2025</span></div>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1J3_YyGngor1_4whi3HO-GZvoR90r7CAn/view?usp=drive_link"
+       target="_blank" class="cert-card">
+      <div class="cert-icon">🛢️</div>
+      <div class="cert-info">
+        <div class="cert-name">Introduction to SQL</div>
+        <div class="cert-meta"><span>Simplilearn</span><span class="cert-date">Jan 2024</span></div>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1Izdd9QEMPPXhMIyG4IWSCoguugMIdWtQ/view?usp=drive_link"
+       target="_blank" class="cert-card">
+      <div class="cert-icon">🐍</div>
+      <div class="cert-info">
+        <div class="cert-name">Course on Python</div>
+        <div class="cert-meta"><span>Live Wire</span><span class="cert-date">Apr 2023</span></div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <h2>Academic <em>foundation</em>.</h2>
+  <div class="edu-card">
+    <div>
+      <div class="edu-degree">Bachelor of Commerce</div>
+      <div class="edu-school">Government Arts College, Salem · Periyar University</div>
+      <div style="color:var(--muted);font-size:0.8rem;margin-top:6px;">
+        Financial Accounting · Cost Accounting · Business Statistics · E-Commerce
+      </div>
+    </div>
+    <div class="edu-year">Jun 2019 – Apr 2022</div>
+  </div>
+  <div class="edu-card" style="margin-top:1.2rem;border-color:rgba(0,212,255,0.25);">
+    <div>
+      <div class="edu-degree">Master of Science (Data Science and Analytics) <span style="color:var(--amber);font-size:0.75rem;margin-left:8px;background:rgba(245,158,11,0.12);padding:2px 8px;border-radius:12px;">In Progress</span></div>
+      <div class="edu-school">IGNOU · Regional Center Chennai</div>
+    </div>
+    <div class="edu-year">Jul 2026 – Present</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="justify-content:center;">Contact</div>
+    <h2>Let's <em>connect</em>.</h2>
+    <p>
+      Open to Data Analyst and Business Analyst opportunities in Chennai and beyond.
+      If you're working on something interesting in healthcare, finance, or analytics —
+      I'd love to hear from you.
+    </p>
+    <div class="contact-links">
+
+      <a href="mailto:vasanthjayaprakash29@gmail.com" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        vasanthjayaprakash29@gmail.com
+      </a>
+
+      <a href="tel:+919384265315" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 11a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
+        +91 93842 65315
+      </a>
+
+      <a href="https://www.linkedin.com/in/vasanthj29/" target="_blank" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+
+      <a href="https://github.com/Vasanthj29" target="_blank" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+
+      <div class="contact-link" style="cursor:default;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Chennai, India
+      </div>
+
+      <a href="https://drive.google.com/file/d/1Ipj6dnAKuTd4BmQhAqrrd-RWiBiS0TPg/view?usp=drive_link"
+         target="_blank" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Download Resume
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Vasanth J · Chennai, Tamil Nadu</span>
+  <span style="font-family:var(--mono);font-size:0.72rem;">
+    Built with HTML · Hosted on GitHub Pages
+  </span>
+</footer>
+
+<script>
+  // Scroll-reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.timeline-item, .project-card, .cert-card, .edu-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
